@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutaba'ah Yaumiyah — [SMAIT AL ISHLAH GORONTALO]</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- LAYAR LOGIN -->
+  <section id="view-login" class="container center-box">
+    <div class="card login-card">
+      <div class="logo-box">🌙</div>
+      <h1>Mutaba'ah Yaumiyah</h1>
+      <p class="subtitle">[NAMA_SEKOLAH]</p>
+
+      <form id="form-login">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="Masukkan username" required />
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Masukkan password" required />
+        <button type="submit" class="btn-primary" id="btn-login">Masuk</button>
+      </form>
+      <p id="login-msg" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- LAYAR GANTI PASSWORD WAJIB -->
+  <section id="view-change-pass" class="container center-box hidden">
+    <div class="card login-card">
+      <h2>Buat Password Baru Anda</h2>
+      <p class="subtitle">Demi keamanan akun, silakan ganti password awal sebelum melanjutkan.</p>
+      <form id="form-change-pass">
+        <label>Password Baru (Minimal 6 karakter)</label>
+        <input type="password" id="new-password" minlength="6" required />
+        <button type="submit" class="btn-primary">Simpan Password Baru</button>
+      </form>
+      <p id="changepass-msg" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD UTAMA -->
+  <section id="view-dashboard" class="hidden">
+    <header class="topbar">
+      <div class="topbar-title">🌙 Mutaba'ah Yaumiyah</div>
+      <div class="topbar-user">
+        <span id="user-badge"></span>
+        <button id="btn-logout" class="btn-outline">Keluar</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- PANEL SANTRI -->
+      <div id="panel-santri" class="hidden">
+        <div class="card header-banner">
+          <h2 id="santri-greeting">Assalamu'alaikum</h2>
+          <p id="santri-date"></p>
+        </div>
+        <div id="santri-indikator-list" class="indikator-grid"></div>
+        <div class="card">
+          <label>Catatan / Refleksi Hari Ini (Opsional)</label>
+          <textarea id="santri-catatan" rows="2" placeholder="Tulis kebaikan atau kendala hari ini..."></textarea>
+          <button id="btn-simpan-mutabaah" class="btn-primary">Simpan Mutaba'ah Hari Ini</button>
+          <p id="santri-status-msg" class="status-text"></p>
+        </div>
+      </div>
+
+      <!-- PANEL ORANG TUA -->
+      <div id="panel-ortu" class="hidden">
+        <div class="card">
+          <h2 id="ortu-anak-nama">Ringkasan Ibadah Ananda</h2>
+          <p id="ortu-anak-info" class="subtitle"></p>
+          <div class="chart-box"><canvas id="chart-ortu"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Catatan Pembina / Musyrif</h3>
+          <div id="ortu-catatan-list"></div>
+        </div>
+      </div>
+
+      <!-- PANEL MUSYRIF / WALI KELAS -->
+      <div id="panel-musyrif" class="hidden">
+        <div class="card">
+          <h2>Daftar Santri Binaan</h2>
+          <div id="musyrif-santri-list"></div>
+        </div>
+      </div>
+
+      <!-- PANEL ADMIN / KOORDINATOR PAI -->
+      <div id="panel-admin" class="hidden">
+        <div class="card">
+          <h2>🕌 Kelola Indikator PAI</h2>
+          <form id="form-tambah-indikator" class="inline-form">
+            <input type="text" id="ind-nama" placeholder="Nama amalan baru" required />
+            <input type="text" id="ind-kategori" placeholder="Kategori (mis. Sholat)" required />
+            <input type="number" id="ind-poin" placeholder="Poin" min="1" value="10" required />
+            <button type="submit" class="btn-primary">+ Tambah Indikator</button>
+          </form>
+          <div id="admin-indikator-list"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
